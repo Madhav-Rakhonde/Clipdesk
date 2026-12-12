@@ -5,7 +5,7 @@ A full-stack web application that fetches any public webpage, extracts its main 
 ## Tech Stack
 
 - **Frontend:** Semantic HTML, custom editorial CSS (`public/styles.css`), vanilla ES module JS (`public/app.js`)
-- **Backend:** Node.js HTTP server (`server.js`) + serverless-compatible API route (`api/summarize.js`)
+- **Backend:** Node.js HTTP server (`lib/server.js`) + serverless API endpoint (`api/summarize.js`)
 - **Scraping:** Native `fetch` with SSRF/redirect validation + `cheerio` (`lib/scraper.js`)
 - **AI Integration:** Google Gemini API (`gemini-3.5-flash-lite`) via REST (`lib/summarizer.js`)
 
@@ -13,13 +13,14 @@ A full-stack web application that fetches any public webpage, extracts its main 
 
 ```text
 ├── api/summarize.js     # POST /api/summarize endpoint (Vercel + local Node)
-├── lib/scraper.js       # Public URL validation, HTML fetch, text extraction
-├── lib/summarizer.js    # Free-tier Google Gemini summarization client
+├── lib/
+│   ├── scraper.js       # Public URL validation, HTML fetch, text extraction
+│   ├── server.js        # Local & Render/Fly.io server serving frontend + backend API
+│   └── summarizer.js    # Free-tier Google Gemini summarization client
 ├── public/              # Static frontend (index.html, styles.css, app.js)
 ├── test/scraper.test.js # Unit tests for SSRF checks, HTML extraction, AI parsing
-├── server.js            # Local & Render/Fly.io server serving frontend + backend API
 ├── .env.example         # Environment variable template
-└── vercel.json          # Vercel function configuration
+└── vercel.json          # Vercel outputDirectory and function configuration
 ```
 
 ## Running Locally
@@ -37,7 +38,7 @@ npm install
 
 ### 2. Configure `.env`
 
-Create a `.env` file in the **project root** (same folder as `package.json` and `server.js`) by copying `.env.example`:
+Create a `.env` file in the **project root** (same folder as `package.json`) by copying `.env.example`:
 
 ```bash
 cp .env.example .env

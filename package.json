@@ -8,8 +8,8 @@
     "node": ">=20.17.0"
   },
   "scripts": {
-    "start": "node --env-file-if-exists=.env server.js",
-    "dev": "node --env-file-if-exists=.env --watch server.js",
+    "start": "node --env-file-if-exists=.env lib/server.js",
+    "dev": "node --env-file-if-exists=.env --watch lib/server.js",
     "test": "node --test"
   },
   "dependencies": {

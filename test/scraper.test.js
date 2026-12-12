@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
 import { extractArticleFromHtml, isPrivateIp, validatePublicUrl } from '../lib/scraper.js';
-import { createAppServer } from '../server.js';
+import { createAppServer } from '../lib/server.js';
 import { parseAiSummary } from '../lib/summarizer.js';
 
 test('isPrivateIp detects loopback, private, and link-local addresses', () => {
