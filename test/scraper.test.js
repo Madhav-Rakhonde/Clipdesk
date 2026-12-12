@@ -79,7 +79,7 @@ test('HTTP server serves frontend and rejects unsafe /api/summarize requests', a
 
     const css = await fetch(`${baseUrl}/styles.css`);
     assert.equal(css.status, 200);
-    const js = await fetch(`${baseUrl}/app.js`);
+    const js = await fetch(`${baseUrl}/client.js`);
     assert.equal(js.status, 200);
     const health = await fetch(`${baseUrl}/api/health`);
     assert.equal(health.status, 200);

@@ -4,7 +4,7 @@ A full-stack web application that fetches any public webpage, extracts its main 
 
 ## Tech Stack
 
-- **Frontend:** Semantic HTML, custom editorial CSS (`public/styles.css`), vanilla ES module JS (`public/app.js`)
+- **Frontend:** Semantic HTML, custom editorial CSS (`public/styles.css`), vanilla ES module JS (`public/client.js`)
 - **Backend:** Node.js HTTP server (`lib/server.js`) + serverless API endpoint (`api/summarize.js`)
 - **Scraping:** Native `fetch` with SSRF/redirect validation + `cheerio` (`lib/scraper.js`)
 - **AI Integration:** Google Gemini API (`gemini-3.5-flash-lite`) via REST (`lib/summarizer.js`)
@@ -17,7 +17,7 @@ A full-stack web application that fetches any public webpage, extracts its main 
 │   ├── scraper.js       # Public URL validation, HTML fetch, text extraction
 │   ├── server.js        # Local & Render/Fly.io server serving frontend + backend API
 │   └── summarizer.js    # Free-tier Google Gemini summarization client
-├── public/              # Static frontend (index.html, styles.css, app.js)
+├── public/              # Static frontend (index.html, styles.css, client.js)
 ├── test/scraper.test.js # Unit tests for SSRF checks, HTML extraction, AI parsing
 ├── .env.example         # Environment variable template
 └── vercel.json          # Vercel outputDirectory and function configuration
