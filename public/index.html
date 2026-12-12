@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Clipdesk — Web Page Summarizer</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="/styles.css" />
+  </head>
+  <body>
+    <div class="page-shell">
+      <header class="masthead">
+        <div class="masthead-top">
+          <span class="kicker">CLIPDESK / EDITION 01</span>
+          <span class="kicker">HTML EXTRACTOR + AI DISTILLER</span>
+        </div>
+        <div class="masthead-main">
+          <h1>Read the essence,<br />skip the noise.</h1>
+          <p class="lede">
+            Paste any public article, essay, or documentation URL. Clipdesk fetches the raw HTML,
+            strips navigation chrome, and distills the core argument.
+          </p>
+        </div>
+      </header>
+
+      <main class="desk">
+        <section class="composer" aria-label="URL input">
+          <div class="section-label">01 / SOURCE URL</div>
+          <form id="summarize-form" class="url-form" novalidate>
+            <label class="sr-only" for="url-input">Webpage URL</label>
+            <div class="input-frame">
+              <input
+                id="url-input"
+                name="url"
+                type="url"
+                inputmode="url"
+                autocomplete="url"
+                spellcheck="false"
+                placeholder="https://paulgraham.com/read.html"
+                required
+              />
+              <button id="submit-btn" type="submit">Summarize</button>
+            </div>
+          </form>
+
+          <div class="samples" aria-label="Example URLs">
+            <span class="samples-label">Try:</span>
+            <button type="button" class="sample-chip" data-url="https://en.wikipedia.org/wiki/Web_scraping">
+              Wikipedia: Web scraping
+            </button>
+            <button type="button" class="sample-chip" data-url="https://paulgraham.com/read.html">
+              Paul Graham: Read
+            </button>
+            <button type="button" class="sample-chip" data-url="https://developer.mozilla.org/en-US/docs/Web/HTTP/Overview">
+              MDN: HTTP Overview
+            </button>
+          </div>
+        </section>
+
+        <section
+          id="loading-state"
+          class="status-panel"
+          role="status"
+          aria-live="polite"
+          hidden
+        >
+          <div class="ink-progress" aria-hidden="true"></div>
+          <p class="loading-text">Loading... Fetching webpage text and generating summary.</p>
+        </section>
+
+        <section id="error-state" class="error-panel" role="alert" hidden>
+          <span class="error-tag">REQUEST FAILED</span>
+          <p id="error-message"></p>
+        </section>
+
+        <article id="result-sheet" class="clipping" hidden aria-live="polite">
+          <div class="clipping-header">
+            <div class="clipping-meta">
+              <span class="section-label">02 / CLIPPING</span>
+              <a id="source-link" class="source-domain" target="_blank" rel="noopener noreferrer"></a>
+            </div>
+            <button id="copy-btn" type="button" class="copy-btn">Copy summary</button>
+          </div>
+
+          <h2 id="article-title" class="article-title"></h2>
+
+          <dl class="stats-bar">
+            <div class="stat-item">
+              <dt>EXTRACTED</dt>
+              <dd id="word-count"></dd>
+            </div>
+            <div class="stat-item">
+              <dt>EST. READ</dt>
+              <dd id="read-time"></dd>
+            </div>
+            <div class="stat-item">
+              <dt>ENGINE</dt>
+              <dd id="ai-engine"></dd>
+            </div>
+          </dl>
+
+          <div class="clipping-body">
+            <h3>Summary</h3>
+            <p id="summary-text" class="summary-prose"></p>
+
+            <div id="keypoints-wrap" class="keypoints-wrap" hidden>
+              <h3>Key Takeaways</h3>
+              <ol id="keypoints-list" class="keypoints-list"></ol>
+            </div>
+          </div>
+
+          <details class="excerpt-drawer">
+            <summary>03 / Inspect scraped text excerpt</summary>
+            <pre id="excerpt-text" class="excerpt-pre"></pre>
+          </details>
+        </article>
+      </main>
+
+      <footer class="colophon">
+        <span>Works best on static HTML articles, essays, and documentation.</span>
+        <span>Private &amp; local network URLs are blocked.</span>
+      </footer>
+    </div>
+
+    <script type="module" src="/app.js"></script>
+  </body>
+</html>
